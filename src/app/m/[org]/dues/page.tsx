@@ -36,8 +36,11 @@ async function Dues({ params }: PageProps<"/m/[org]/dues">) {
                       {d.note ? ` · ${d.note}` : ""}
                     </p>
                   </div>
-                  <div className="text-right text-xs text-green-800">
-                    ⛓ On-chain
+                  <div className="flex items-center gap-1 text-xs text-green-800">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="size-3.5" aria-hidden>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 0 0-5.656 0l-4 4a4 4 0 1 0 5.656 5.656l1.102-1.101m-.758-4.899a4 4 0 0 0 5.656 0l4-4a4 4 0 0 0-5.656-5.656l-1.1 1.1" />
+                    </svg>
+                    On-chain
                     <div>
                       <TxLink hash={d.txHash} />
                     </div>

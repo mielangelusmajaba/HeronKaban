@@ -30,7 +30,7 @@ async function Overview({ params }: PageProps<"/m/[org]">) {
       ) : null}
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Balance now" value={o.state ? formatPeso(o.state.balance) : "—"} sub={o.state ? "⛓ Verified on-chain" : "Not available"} />
+        <Stat label="Balance now" value={o.state ? formatPeso(o.state.balance) : "—"} sub={o.state ? "Verified on-chain" : "Not available"} />
         <Stat label="Money in" value={formatPeso(o.totals.moneyIn)} sub={`${o.totals.deposits} payment(s)`} />
         <Stat label="Money out" value={formatPeso(o.totals.moneyOut)} sub={`${released.length} released expense(s)`} />
         <Stat label="Waiting for approval" value={pending.length} sub={o.counts.flagged ? `${o.counts.flagged} need review` : "Nothing flagged"} />
@@ -65,7 +65,7 @@ async function Overview({ params }: PageProps<"/m/[org]">) {
                     </span>
                   </div>
                   <div className="mt-1 h-2 rounded-full bg-gray-100">
-                    <div className="h-2 rounded-full bg-blue-700" style={{ width: `${(c.amount / catTotal) * 100}%` }} />
+                    <div className="h-2 rounded-full bg-[#111c4e]" style={{ width: `${(c.amount / catTotal) * 100}%` }} />
                   </div>
                 </li>
               ))}
@@ -94,7 +94,7 @@ async function Overview({ params }: PageProps<"/m/[org]">) {
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="font-semibold text-gray-900">Waiting for approval</h2>
-          <Link href={`${base}/requests`} className="text-sm text-blue-700 hover:underline">
+          <Link href={`${base}/requests`} className="text-sm font-medium text-[#618dc2] hover:underline">
             See all
           </Link>
         </div>
@@ -104,7 +104,7 @@ async function Overview({ params }: PageProps<"/m/[org]">) {
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="font-semibold text-gray-900">Latest activity</h2>
-          <Link href={`${base}/activity`} className="text-sm text-blue-700 hover:underline">
+          <Link href={`${base}/activity`} className="text-sm font-medium text-[#618dc2] hover:underline">
             See all
           </Link>
         </div>

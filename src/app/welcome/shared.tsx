@@ -9,10 +9,10 @@ export function WelcomeFrame({ title, intro, children }: { title: string; intro:
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 space-y-6 px-4 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-10">
       <div>
-        <Link href="/welcome" className="text-sm text-blue-700 hover:underline">
+        <Link href="/welcome" className="text-sm font-medium text-[#618dc2] hover:underline">
           ← Back
         </Link>
-        <h1 className="mt-2 text-2xl font-bold text-gray-900">{title}</h1>
+        <h1 className="mt-2 text-2xl font-bold text-[#111c4e]">{title}</h1>
         <div className="mt-1 text-gray-600">{intro}</div>
       </div>
       {children}

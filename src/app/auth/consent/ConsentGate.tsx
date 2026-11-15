@@ -53,7 +53,7 @@ export function ConsentGate({ version, children }: { version: string; children: 
   return (
     <div className="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
       <div className="h-1 bg-gray-100" aria-hidden>
-        <div className="h-full bg-blue-700 transition-[width]" style={{ width: `${pct}%` }} />
+        <div className="h-full bg-[#f5ec3a] transition-[width]" style={{ width: `${pct}%` }} />
       </div>
       <div
         ref={boxRef}

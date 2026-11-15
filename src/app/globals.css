@@ -1,17 +1,57 @@
 @import "tailwindcss";
 
-/* Light theme only for the MVP. The designer's skin (and any dark mode) comes later. */
+/* UMak brand tokens — Space Cadet navy, Maximum Yellow, Silver Lake Blue */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #111c4e;
   color-scheme: light;
+
+  /* UMak Navy (Space Cadet) */
+  --umak-navy:         #111c4e;
+  --umak-navy-light:   #47528a;
+  --umak-navy-mid:     #28336b;
+  --umak-navy-dark:    #060e33;
+  --umak-navy-deepest: #01061c;
+
+  /* UMak Yellow (Maximum Yellow) */
+  --umak-yellow:        #f5ec3a;
+  --umak-yellow-light:  #fff989;
+  --umak-yellow-mid:    #fef760;
+  --umak-yellow-dark:   #ddd311;
+  --umak-yellow-deeper: #aca404;
+
+  /* UMak Blue 2 (Silver Lake Blue) */
+  --umak-blue:        #618dc2;
+  --umak-blue-light:  #c0d5f0;
+  --umak-blue-mid:    #8bb0dc;
+  --umak-blue-dark:   #406fa5;
+  --umak-blue-deeper: #275996;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background:  var(--background);
+  --color-foreground:  var(--foreground);
+  --font-sans:         var(--font-geist-sans);
+  --font-mono:         var(--font-geist-mono);
+
+  /* Expose UMak palette as Tailwind utilities */
+  --color-umak-navy:         var(--umak-navy);
+  --color-umak-navy-light:   var(--umak-navy-light);
+  --color-umak-navy-mid:     var(--umak-navy-mid);
+  --color-umak-navy-dark:    var(--umak-navy-dark);
+  --color-umak-navy-deepest: var(--umak-navy-deepest);
+
+  --color-umak-yellow:        var(--umak-yellow);
+  --color-umak-yellow-light:  var(--umak-yellow-light);
+  --color-umak-yellow-mid:    var(--umak-yellow-mid);
+  --color-umak-yellow-dark:   var(--umak-yellow-dark);
+  --color-umak-yellow-deeper: var(--umak-yellow-deeper);
+
+  --color-umak-blue:        var(--umak-blue);
+  --color-umak-blue-light:  var(--umak-blue-light);
+  --color-umak-blue-mid:    var(--umak-blue-mid);
+  --color-umak-blue-dark:   var(--umak-blue-dark);
+  --color-umak-blue-deeper: var(--umak-blue-deeper);
 }
 
 html {

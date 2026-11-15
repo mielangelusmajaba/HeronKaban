@@ -40,6 +40,7 @@ async function OfficerShell({ params, children }: { params: Promise<{ org: strin
         ]
       : []),
     { href: `${base}/wallet`, label: "My wallet", icon: "👛", group: "Me" },
+    { href: `${base}/analytics`, label: "Analytics", icon: "📊", group: "Me" },
     { href: `${base}/activity`, label: "Activity log", icon: "🕘", group: "Me" },
     { href: `/m/${slug}`, label: "Switch to member view", icon: "👁️", group: "Me" },
   ];
@@ -49,7 +50,7 @@ async function OfficerShell({ params, children }: { params: Promise<{ org: strin
       <AppHeader viewer={viewer} currentSlug={slug} />
       <div className="mx-auto flex w-full max-w-screen-2xl flex-1">
         <Sidebar items={items} title={org.name} subtitle={`${ROLE_LABEL[membership.role]}${membership.positionTitle ? ` · ${membership.positionTitle}` : ""}`} />
-        <main className="min-w-0 flex-1 px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:pb-10">
+        <main className="min-w-0 flex-1 px-4 py-6 pb-24 sm:px-6 lg:ml-64 lg:px-8 lg:pb-10">
           {org.status === "unverified" && (
             <div className="mb-4">
               <Badge tone="amber">Unverified org: waiting for a HeronKaban admin</Badge>

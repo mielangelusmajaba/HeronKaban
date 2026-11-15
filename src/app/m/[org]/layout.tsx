@@ -21,7 +21,7 @@ async function MemberShell({ params, children }: { params: Promise<{ org: string
   return (
     <>
       <AppHeader viewer={viewer} currentSlug={slug} />
-      <div className="mx-auto w-full max-w-screen-xl flex-1 px-4 pt-5 pb-24 sm:px-6 md:pb-10">
+      <div className="mx-auto w-full max-w-screen-xl flex-1 px-4 pt-5 pb-24 sm:px-6 md:ml-64 md:pb-10">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
             <h1 className="truncate text-2xl font-bold text-gray-900">{org.name}</h1>
@@ -31,7 +31,7 @@ async function MemberShell({ params, children }: { params: Promise<{ org: string
             </div>
           </div>
           {roleAtLeast(membership.role, "committee") && (
-            <Link href={`/o/${slug}`} className="text-sm font-medium text-blue-700 hover:underline">
+            <Link href={`/o/${slug}`} className="text-sm font-medium text-[#618dc2] hover:underline">
               Open officer console →
             </Link>
           )}
@@ -43,6 +43,7 @@ async function MemberShell({ params, children }: { params: Promise<{ org: string
             { href: `${base}/expenses`, label: "Expenses", icon: "🧾" },
             { href: `${base}/dues`, label: "My dues", icon: "💳" },
             { href: `${base}/activity`, label: "Activity", icon: "🕘" },
+            { href: `${base}/analytics`, label: "Analytics", icon: "📈" },
           ]}
         />
         <div className="pt-6">{children}</div>

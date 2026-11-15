@@ -27,7 +27,7 @@ export function StatusBadge({ status }: { status: ExpenseRequest["status"] }) {
 
 export function FlagBadges({ flags }: { flags: Flag[] }) {
   if (flags.length === 0) return null;
-  return <Badge tone="amber">⚑ Needs review ({flags.length})</Badge>;
+  return <Badge tone="amber">Needs review ({flags.length})</Badge>;
 }
 
 export function FlagList({ flags }: { flags: Flag[] }) {
@@ -49,11 +49,17 @@ export function FlagList({ flags }: { flags: Flag[] }) {
 export function ChainLabel({ source }: { source: "chain" | "app" }) {
   return source === "chain" ? (
     <span className="inline-flex items-center gap-1 text-xs font-medium text-green-800">
-      <span aria-hidden>⛓</span> Verified on-chain
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="size-3.5" aria-hidden>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 0 0-5.656 0l-4 4a4 4 0 1 0 5.656 5.656l1.102-1.101m-.758-4.899a4 4 0 0 0 5.656 0l4-4a4 4 0 0 0-5.656-5.656l-1.1 1.1" />
+      </svg>
+      Verified on-chain
     </span>
   ) : (
     <span className="inline-flex items-center gap-1 text-xs text-gray-500">
-      <span aria-hidden>🗒</span> Recorded by app
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="size-3.5" aria-hidden>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2Z" />
+      </svg>
+      Recorded by app
     </span>
   );
 }
@@ -104,7 +110,7 @@ export function RequestList({ rows, base, empty }: { rows: RequestRow[]; base: s
       </ul>
       <div className="hidden overflow-x-auto rounded-xl border border-gray-200 bg-white md:block">
         <table className="w-full text-left text-sm">
-          <thead className="bg-gray-50 text-xs text-gray-500 uppercase">
+          <thead className="bg-[#111c4e] text-xs text-white/70 uppercase">
             <tr>
               <th className="px-4 py-3 font-medium">Expense</th>
               <th className="px-4 py-3 font-medium">Event</th>
@@ -117,7 +123,7 @@ export function RequestList({ rows, base, empty }: { rows: RequestRow[]; base: s
             {rows.map(({ r, eventName, filerName }) => (
               <tr key={r.id} className="hover:bg-gray-50">
                 <td className="px-4 py-3">
-                  <Link href={`${base}/${r.id}`} className="font-medium text-gray-900 hover:text-blue-700 hover:underline">
+                  <Link href={`${base}/${r.id}`} className="font-medium text-[#111c4e] hover:text-[#618dc2] hover:underline">
                     {r.purpose}
                   </Link>
                   <div className="text-xs text-gray-500">by {filerName ?? "Officer"}</div>
@@ -153,7 +159,7 @@ export function Timeline({ items, limit }: { items: TimelineItem[]; limit?: numb
       {list.map((it) => (
         <li key={it.key} className="relative">
           <span
-            className={cx("absolute top-1.5 -left-[26px] size-3 rounded-full ring-4 ring-white", it.source === "chain" ? "bg-green-600" : "bg-gray-400")}
+            className={cx("absolute top-1.5 -left-[26px] size-3 rounded-full ring-4 ring-white", it.source === "chain" ? "bg-[#f5ec3a]" : "bg-gray-300")}
             aria-hidden
           />
           <p className="text-sm font-medium text-gray-900">{it.title}</p>
