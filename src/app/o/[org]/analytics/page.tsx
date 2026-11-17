@@ -1,30 +1,14 @@
-import dynamic from "next/dynamic";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/treasury/PageHeader";
 import { Card, PageLoading, Stat } from "@/components/ui";
 import { requireOrgAccess } from "@/lib/auth";
 import { formatPeso } from "@/lib/chain/money";
 import { getOrgOverview, getTimeline } from "@/lib/treasury/queries";
+import { ActivityCalendar, CategoryDonutChart, MonthlyBarChart } from "@/components/treasury/AnalyticsLazy";
 import type { MonthlyData, CategoryData } from "@/components/treasury/AnalyticsCharts";
 import type { CalendarDay } from "@/components/treasury/ActivityCalendar";
 
 export const metadata = { title: "Analytics · HeronKaban" };
-
-// Dynamically import client chart components (avoids SSR issues with recharts)
-const MonthlyBarChart = dynamic(
-  () => import("@/components/treasury/AnalyticsCharts").then((m) => m.MonthlyBarChart),
-  { ssr: false, loading: () => <div className="flex h-64 items-center justify-center text-sm text-gray-400">Loading chart…</div> },
-);
-
-const CategoryDonutChart = dynamic(
-  () => import("@/components/treasury/AnalyticsCharts").then((m) => m.CategoryDonutChart),
-  { ssr: false, loading: () => <div className="flex h-64 items-center justify-center text-sm text-gray-400">Loading chart…</div> },
-);
-
-const ActivityCalendar = dynamic(
-  () => import("@/components/treasury/ActivityCalendar").then((m) => m.ActivityCalendar),
-  { ssr: false, loading: () => <div className="flex h-64 items-center justify-center text-sm text-gray-400">Loading calendar…</div> },
-);
 
 async function AnalyticsBody({ params }: PageProps<"/o/[org]/analytics">) {
   const { org: slug } = await params;

@@ -49,7 +49,7 @@ export function MonthlyBarChart({ data }: { data: MonthlyData[] }) {
         <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#6b7280" }} axisLine={false} tickLine={false} />
         <YAxis tickFormatter={pesoCents} tick={{ fontSize: 11, fill: "#6b7280" }} axisLine={false} tickLine={false} width={72} />
         <Tooltip
-          formatter={(v: number) => pesoCents(v)}
+          formatter={(v) => pesoCents(Number(v ?? 0))}
           contentStyle={{ borderRadius: 10, border: "1px solid #e5e7eb", fontSize: 12 }}
         />
         <Legend iconType="square" iconSize={10} wrapperStyle={{ fontSize: 12 }} />
@@ -81,7 +81,7 @@ export function CategoryDonutChart({ data }: { data: CategoryData[] }) {
           paddingAngle={2}
           dataKey="value"
           nameKey="name"
-          label={({ name, percent }) =>
+          label={({ name, percent = 0 }) =>
             percent > 0.05 ? `${name} ${(percent * 100).toFixed(0)}%` : ""
           }
           labelLine={false}
@@ -92,7 +92,7 @@ export function CategoryDonutChart({ data }: { data: CategoryData[] }) {
           ))}
         </Pie>
         <Tooltip
-          formatter={(v: number) => pesoCents(v)}
+          formatter={(v) => pesoCents(Number(v ?? 0))}
           contentStyle={{ borderRadius: 10, border: "1px solid #e5e7eb", fontSize: 12 }}
         />
         <Legend iconType="circle" iconSize={10} wrapperStyle={{ fontSize: 12 }} />
